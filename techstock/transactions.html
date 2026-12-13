@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Transactions | TECHSTOCK</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/storage.js"></script>
+  </head>
+  <body data-page="transactions">
+    <main>
+      <div class="wrap">
+        <header class="page-head">
+          <div>
+            <h1>Transactions</h1>
+            <p>Riwayat penjualan toko.</p>
+          </div>
+        </header>
+        <section class="card">
+          <div class="toolbar filters">
+            <label class="grow"
+              >Nomor invoice<input
+                type="search"
+                id="search"
+                placeholder="INV-" /></label
+            ><label>Dari<input type="date" id="from" /></label
+            ><label>Sampai<input type="date" id="to" /></label
+            ><label
+              >Metode<select id="method">
+                <option value="">Semua metode</option>
+                <option>Cash</option>
+                <option>Bank Transfer</option>
+                <option>E-Wallet</option>
+              </select></label
+            >
+          </div>
+          <p id="notice" role="status"></p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Invoice</th>
+                  <th>Tanggal dan waktu</th>
+                  <th class="num">Item</th>
+                  <th class="num">Total</th>
+                  <th>Metode</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <div class="pager">
+            <p id="count"></p>
+            <div>
+              <button type="button" class="btn" id="prev">Sebelumnya</button>
+              <span id="page"></span>
+              <button type="button" class="btn" id="next">Berikutnya</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <dialog id="receipt-dialog" aria-label="Detail transaksi">
+      <div id="receipt"></div>
+      <div class="actions no-print">
+        <button type="button" class="btn" id="close">Tutup</button
+        ><button type="button" class="btn" id="pdf">Download PDF</button
+        ><button type="button" class="btn primary" id="print">
+          Print Receipt
+        </button>
+      </div>
+      <div class="actions no-print">
+        <button type="button" class="btn" id="void">Batalkan transaksi</button>
+      </div>
+    </dialog>
+    <dialog id="confirm" aria-labelledby="confirm-title">
+      <h2 id="confirm-title">Batalkan transaksi?</h2>
+      <p></p>
+      <div class="actions">
+        <button type="button" class="btn" id="keep">Kembali</button
+        ><button type="button" class="btn primary" id="yes">
+          Ya, batalkan
+        </button>
+      </div>
+    </dialog>
+    <script src="js/vendor/jquery.min.js"></script>
+    <script src="js/vendor/lucide.min.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/vendor/jspdf.umd.min.js"></script>
+    <script src="js/receipt.js"></script>
+    <script src="js/transactions.js"></script>
+  </body>
+</html>
