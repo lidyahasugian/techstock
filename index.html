@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard | TECHSTOCK</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/storage.js"></script>
+  </head>
+  <body data-page="index">
+    <main>
+      <div class="wrap">
+        <header class="page-head">
+          <div>
+            <h1>Dashboard</h1>
+            <p>Ringkasan inventaris toko Anda.</p>
+          </div>
+        </header>
+        <div class="grid stats">
+          <section class="card stat">
+            <h2>Total produk</h2>
+            <strong data-stat="products">0</strong>
+            <p>Jenis barang terdaftar</p>
+          </section>
+          <section class="card stat">
+            <h2>Unit di stok</h2>
+            <strong data-stat="units">0</strong>
+            <p>Semua kategori</p>
+          </section>
+          <section class="card stat alert">
+            <h2>Stok menipis</h2>
+            <strong data-stat="low">0</strong>
+            <p id="low-note"></p>
+          </section>
+          <section class="card stat">
+            <h2>Transaksi</h2>
+            <strong data-stat="transactions">0</strong>
+            <p>Tersimpan di browser ini</p>
+          </section>
+        </div>
+        <div class="grid split">
+          <section class="card">
+            <h2>Grafik penjualan 7 hari</h2>
+            <div id="sales-body">
+              <div class="chart">
+                <canvas
+                  id="sales-chart"
+                  role="img"
+                  aria-label="Grafik penjualan 7 hari terakhir"
+                ></canvas>
+              </div>
+            </div>
+            <div class="empty" id="sales-empty" hidden>
+              <i data-lucide="line-chart"></i>
+              <p>Belum ada penjualan dalam 7 hari terakhir.</p>
+            </div>
+          </section>
+          <section class="card">
+            <h2>Stok per kategori</h2>
+            <div id="stock-body">
+              <div class="chart">
+                <canvas
+                  id="stock-chart"
+                  role="img"
+                  aria-label="Jumlah unit per kategori"
+                ></canvas>
+              </div>
+            </div>
+            <div class="empty" id="stock-empty" hidden>
+              <i data-lucide="boxes"></i>
+              <p>Belum ada stok produk aktif.</p>
+            </div>
+          </section>
+        </div>
+        <section class="card">
+          <h2>Transaksi terbaru</h2>
+          <div id="recent-body">
+            <div class="table-wrap">
+              <table class="recent-table">
+                <thead>
+                  <tr>
+                    <th>Invoice</th>
+                    <th>Tanggal dan waktu</th>
+                    <th class="num">Total</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="recent"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="empty" id="recent-empty" hidden>
+            <i data-lucide="receipt"></i>
+            <p>Belum ada transaksi. Buat penjualan di halaman Sales.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script src="js/vendor/jquery.min.js"></script>
+    <script src="js/vendor/lucide.min.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/vendor/chart.umd.js"></script>
+    <script src="js/dashboard.js"></script>
+  </body>
+</html>
