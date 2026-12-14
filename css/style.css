@@ -184,3 +184,28 @@ body[data-page=settings] .wrap{max-width:960px}
   .pushed .dock{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
   .open .sheet{transform:perspective(1200px) translateY(-230px) rotateX(6deg) scale(.9)}
 }
+
+/* Nama dan logo toko di sidebar. */
+.brand span{overflow:hidden;text-overflow:ellipsis}
+.dock .brand.has-logo{height:56px;padding:0 4px}
+.brand img{max-width:100%;max-height:48px;padding:4px 8px;border-radius:10px;background:#fff;object-fit:contain}
+@media(max-width:767px){
+  .pushed .dock .brand{display:flex;grid-column:1/-1}
+  .pushed .dock{max-height:300px}
+  .open .sheet{transform:perspective(1200px) translateY(-290px) rotateX(6deg) scale(.9)}
+}
+.filters label select{flex:none;width:100%}
+
+/* Latar bergerak: cahaya aksen dan grid halus. Hanya CSS. */
+:root{--glow:.22;--grid:rgba(0,0,0,.055);--aurora:radial-gradient(42% 46% at 28% 30%,rgba(203,41,87,var(--glow)),transparent 70%),radial-gradient(38% 42% at 74% 34%,rgba(122,24,99,var(--glow)),transparent 70%),radial-gradient(48% 40% at 52% 76%,rgba(203,41,87,var(--glow)),transparent 70%)}
+:root[data-theme=dark]{--glow:.55;--grid:rgba(255,255,255,.05)}
+body::before,body::after{content:"";position:fixed;z-index:-1;pointer-events:none}
+body::before{inset:-25%;background:var(--aurora);animation:drift 16s ease-in-out infinite alternate}
+body::after{inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:44px 44px;animation:grid 12s linear infinite;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000,transparent 80%);mask-image:radial-gradient(ellipse at 50% 30%,#000,transparent 80%)}
+@keyframes drift{0%{transform:translate3d(-6%,-4%,0) rotate(-6deg)}50%{transform:translate3d(5%,3%,0) rotate(4deg) scale(1.08)}100%{transform:translate3d(-2%,7%,0) rotate(10deg)}}
+@keyframes grid{to{background-position:44px 44px,44px 44px}}
+.card{background:color-mix(in srgb,var(--surface) 76%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+body.pushed::before,body.pushed::after{display:none}
+.pushed .sheet{background:var(--aurora),var(--bg)}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
+@media print{body::before,body::after{display:none}}
