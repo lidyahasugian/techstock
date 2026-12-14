@@ -114,7 +114,7 @@ $(function () {
     if (!Array.isArray(products) || !Array.isArray(transactions) || !obj(s)) return 'Struktur data tidak lengkap.';
     if (theme != null && !['light', 'dark'].includes(theme)) return 'Nilai tema tidak valid.';
     if (!text(s.storeName) || !count(s.lowStockLimit) || ![s.address, s.phone, s.email, s.adminName].every(optional) ||
-        (s.email && !EMAIL.test(s.email)) || (s.phone && !PHONE.test(s.phone)) || (s.logo && !LOGO.test(s.logo))) return 'Pengaturan tidak valid.';
+        (s.email && !EMAIL.test(s.email)) || (s.phone && !PHONE.test(s.phone)) || (s.logo && !LOGO.test(s.logo)) || ![undefined, 'full', 'reduce', 'lite'].includes(s.motion)) return 'Pengaturan tidak valid.';
 
     const ids = new Set(), skus = new Set();
     for (const [n, p] of products.entries()) {
@@ -184,6 +184,22 @@ $(function () {
       settings: { storeName: 'TECHSTOCK', currency: 'IDR', lowStockLimit: 5, demoSeeded: true } }, 'Data sudah direset.');
   });
 
+  const notes = {
+    full: 'Semua animasi, latar bergerak, dan efek blur aktif.',
+    reduce: 'Tampilan tetap sama, tanpa gerakan.',
+    lite: 'Paling ringan: tanpa animasi, latar, blur, dan efek 3D.'
+  };
+  function showMotion() {
+    Store.motion();
+    const mode = document.documentElement.dataset.motion;
+    $('[data-set-motion]').each(function () { $(this).attr('aria-pressed', $(this).data('set-motion') === mode); });
+    $('#motion-note').text(notes[mode]);
+  }
+  $('[data-set-motion]').on('click', function () {
+    save({ motion: $(this).data('set-motion') }, 'Mode efek disimpan.');
+    showMotion();
+  });
+  showMotion();
   fill();
   try {
     const message = sessionStorage.getItem('techstock_notice');
