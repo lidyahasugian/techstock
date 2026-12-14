@@ -45,7 +45,6 @@ p{color:var(--muted)}
   main{margin:0;padding:20px 16px calc(96px + env(safe-area-inset-bottom,0px))}
 }
 @media(max-width:480px){.stats{grid-template-columns:1fr}h1{font-size:23px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* Products */
 input,select{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 12px;min-width:0;width:100%}
@@ -207,5 +206,15 @@ body::after{inset:0;background-image:linear-gradient(var(--grid) 1px,transparent
 .card{background:color-mix(in srgb,var(--surface) 76%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 body.pushed::before,body.pushed::after{display:none}
 .pushed .sheet{background:var(--aurora),var(--bg)}
-@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
 @media print{body::before,body::after{display:none}}
+
+/* Mode efek dari Settings. */
+.sub{margin-top:18px}
+:is([data-motion=reduce],[data-motion=lite]) *,:is([data-motion=reduce],[data-motion=lite]) body::before,:is([data-motion=reduce],[data-motion=lite]) body::after{transition:none!important;animation:none!important}
+[data-motion=lite] body::before,[data-motion=lite] body::after{display:none}
+[data-motion=lite] .card{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none}
+[data-motion=lite] body.pushed{background:#0c0c0e}
+[data-motion=lite] .pushed .sheet{background:var(--bg)}
+[data-motion=lite] .dock,[data-motion=lite] .bar,[data-motion=lite] .open .sheet{box-shadow:none}
+@media(min-width:768px){[data-motion=lite] .open .sheet{transform:translateX(270px)}}
+@media(max-width:767px){[data-motion=lite] .open .sheet{transform:translateY(-290px)}}
